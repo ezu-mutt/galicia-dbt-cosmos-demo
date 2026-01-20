@@ -1,0 +1,38 @@
+version: 2
+
+unit_tests:
+  - name: gold_avg_order_value_by_year
+    model: gold_avg_order_value
+    given:
+      - input: ref('silver_products')
+        rows:
+          - id: 100
+            price: 1000
+          - id: 200
+            price: 2000
+      - input: ref('silver_purchases')
+        rows:
+          - id: 1
+            product_id: 100
+            purchased_at: "2024-06-01 00:00:00"
+            returned_at: null
+          - id: 2
+            product_id: 100
+            purchased_at: "2024-01-10 00:00:00"
+            returned_at: null
+          - id: 3
+            product_id: 200
+            purchased_at: "2025-01-11 00:00:00"
+            returned_at: null
+          - id: 4
+            product_id: 200
+            purchased_at: "2025-02-01 00:00:00"
+            returned_at: null
+    expect:
+      rows:
+        - purchase_year: 2024
+          total_orders: 2
+          avg_order_value: 1000
+        - purchase_year: 2025
+          total_orders: 2
+          avg_order_value: 2000

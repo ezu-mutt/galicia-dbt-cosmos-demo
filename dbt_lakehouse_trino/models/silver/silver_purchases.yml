@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: silver_purchases
+    description: Cleaned and deduplicated purchase events with timestamps.
+    columns:
+      - name: id
+        description: Purchase identifier from the source system.
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: User identifier associated with the purchase.
+        tests:
+          - not_null
+          - relationships:
+              name: FK_users
+              arguments:
+                to: ref('silver_users')
+                field: id
+
+      - name: product_id
+        description: Product identifier associated with the purchase.
+        tests:
+          - not_null
+          - relationships:
+              name: FK_products
+              arguments:
+                to: ref('silver_products')
+                field: id
+
+      - name: purchased_at
+        description: Timestamp when the purchase was completed.
+
+      - name: added_to_cart_at
+        description: Timestamp when the product was added to the cart.
+        tests:
+          - not_null
+        
+      - name: returned_at
+        description: Timestamp when the product was returned, if applicable.
+
+      - name: updated_at
+        description: Timestamp of the last source update for the purchase.
+        tests:
+          - not_null
+
+      - name: ingested_at
+        description: Timestamp when the purchase record was ingested.
+
+      - name: processed_at
+        description: Timestamp when the silver model processed the record.
+
+      - name: created_at
+        description: Timestamp when the purchase record was created in the source.
+        tests:
+          - not_null
+
+      - name: _p_created_at
+        description: Partitioning year derived from created_at.

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: gold_avg_order_value
+    description: Average order value per purchase year for non-returned purchases.
+    columns:
+      - name: purchase_year
+        description: Purchase year derived from purchased_at.
+        tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        description: Total number of non-returned purchases in the year.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: total_orders_positive
+              arguments:
+                min_value: 1
+
+      - name: avg_order_value
+        description: Average product price per order for the year.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: avg_order_value_non_negative
+              arguments:
+                min_value: 0

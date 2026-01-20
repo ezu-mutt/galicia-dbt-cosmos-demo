@@ -1,0 +1,88 @@
+[project]
+name = "galicia-dbt-cosmos-demo"
+version = "0.1.0"
+requires-python = ">=3.9,<3.13"
+dependencies = [
+  "dbt-trino==1.10.0",
+  "astronomer-cosmos==1.10.2",
+  "apache-airflow==3.0.6",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+  "bandit>=1.8.6",
+  "pre-commit>=4.2.0",
+  "pydocstyle>=6.3.0",
+  "pylint>=3.3.7",
+  "mypy>=1.12.0",
+  "pytest>=8.4.1",
+  "ruff==0.12.7",
+  "sqlfluff>=3.0.7",
+  "sqlfluff-templater-dbt>=3.0.7",
+]
+
+
+[tool.ruff]
+line-length = 88
+exclude = [
+  ".bzr",
+  ".direnv",
+  ".eggs",
+  ".git",
+  ".git-rewrite",
+  ".hg",
+  ".ipynb_checkpoints",
+  ".mypy_cache",
+  ".nox",
+  ".pants.d",
+  ".pyenv",
+  ".pytest_cache",
+  ".pytype",
+  ".ruff_cache",
+  ".svn",
+  ".tox",
+  ".venv",
+  ".vscode",
+  "__pypackages__",
+  "_build",
+  "buck-out",
+  "build",
+  "dist",
+  "node_modules",
+  "site-packages",
+  "venv",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "W", "E501"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = [
+  "use-dict-literal",
+  "pointless-statement",
+  "no-name-in-module",
+  "wrong-import-order",
+  "fixme",
+  "logging-format-interpolation",
+  "logging-fstring-interpolation",
+  "line-too-long",
+  "too-many-instance-attributes",
+  "too-many-arguments",
+  "expression-not-assigned",
+  "duplicate-code",
+  "broad-exception-caught",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B101", "B105", "B108", "B324"]

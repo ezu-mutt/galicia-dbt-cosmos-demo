@@ -1,0 +1,3 @@
+dbt_lakehouse_trino/dbt_packages/
+dbt_lakehouse_trino/target/
+dbt_lakehouse_trino/macros/

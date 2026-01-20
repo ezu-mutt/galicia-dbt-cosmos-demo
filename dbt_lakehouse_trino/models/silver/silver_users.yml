@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: silver_users
+    description: Cleaned and deduplicated user records with normalized attributes.
+    columns:
+      - name: id
+        description: User identifier from the source system.
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: User full name.
+        tests:
+          - not_null
+
+      - name: title
+        description: User professional title.
+        tests:
+          - not_null
+
+      - name: age
+        description: User age in years.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: age_between_0_and_120
+              arguments:
+                min_value: 10
+                max_value: 120
+
+      - name: email
+        description: User email address.
+        tests:
+          - not_null
+
+      - name: telephone
+        description: User telephone number.
+        tests:
+          - not_null
+
+      - name: gender
+        description: User gender value provided by the source.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              name: gender_in_set
+              arguments:
+                value_set: ["Male", "Female", "Other", "Fluid"]
+
+      - name: language
+        description: User preferred language.
+        tests:
+          - not_null
+
+      - name: academic_degree
+        description: Highest academic degree reported.
+        tests:
+          - not_null
+
+      - name: nationality
+        description: User nationality.
+        tests:
+          - not_null
+
+      - name: occupation
+        description: User occupation.
+        tests:
+          - not_null
+
+      - name: height
+        description: User height in source units.
+        tests:
+          - not_null
+
+      - name: blood_type
+        description: User blood type.
+        tests:
+          - not_null
+
+      - name: weight
+        description: User weight in source units.
+        tests:
+          - not_null
+
+      - name: street_number
+        description: Street number from the user address.
+        tests:
+          - not_null
+
+      - name: street_name
+        description: Street name from the user address.
+        tests:
+          - not_null
+
+      - name: city
+        description: City from the user address.
+
+      - name: state
+        description: State or region from the user address.
+
+      - name: province
+        description: Province from the user address.
+
+      - name: postal_code
+        description: Postal code from the user address.
+
+      - name: country_code
+        description: User country code.
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: Timestamp of the last source update for the user.
+        tests:
+          - not_null
+
+      - name: ingested_at
+        description: Timestamp when the user record was ingested.
+
+      - name: processed_at
+        description: Timestamp when the silver model processed the record.
+
+      - name: created_at
+        description: Timestamp when the user record was created in the source.
+        tests:
+          - not_null
+
+      - name: _p_created_at
+        description: Partitioning year derived from created_at.

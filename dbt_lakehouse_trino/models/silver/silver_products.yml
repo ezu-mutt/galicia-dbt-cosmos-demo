@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: silver_products
+    description: Cleaned and deduplicated product records with typed attributes.
+    columns:
+      - name: id
+        description: Product identifier from the source system.
+        tests:
+          - unique
+          - not_null
+
+      - name: make
+        description: Manufacturer or brand name for the product.
+        tests:
+          - not_null
+
+      - name: model
+        description: Product model or variant name.
+        tests:
+          - not_null
+
+      - name: product_year
+        description: Model year reported for the product.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: valid_year
+              arguments:
+                min_value: 1950
+                max_value: 2025
+
+      - name: price
+        description: Product price in the source currency.
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: valid_price
+              arguments:
+                min_value: 1000
+
+      - name: updated_at
+        description: Timestamp of the last source update for the product.
+
+      - name: ingested_at
+        description: Timestamp when the product record was ingested.
+
+      - name: processed_at
+        description: Timestamp when the silver model processed the record.
+
+      - name: created_at
+        description: Timestamp when the product record was created in the source.
+        tests:
+          - not_null
+
+      - name: _p_created_at
+        description: Partitioning year derived from created_at.

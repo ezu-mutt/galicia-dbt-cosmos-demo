@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: gold_top_make_by_country_year
+    description: Top product make per country and year for non-returned purchases.
+    tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          name: unique_country_year_make
+          arguments:
+            column_list: ["purchase_year", "country_code", "make"]
+    columns:
+      - name: purchase_year
+        description: Purchase year derived from purchased_at.
+        tests:
+          - not_null
+          
+      - name: make
+        description: Top-ranked product make for the country and year.
+        tests:
+          - not_null
+          
+      - name: country_code
+        description: User country code associated with the purchase.
+        tests:
+          - not_null
+          
+      - name: total_purchases
+        description: Count of non-returned purchases for the top make.
+        tests:
+          - not_null

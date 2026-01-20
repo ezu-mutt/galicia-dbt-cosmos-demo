@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: end_to_end_gold_avg_order_value
+    description: Modelo E2E que proyecta el seed expected para validar gold_avg_order_value.
+    tests:
+      - dbt_utils.equality:
+          arguments:
+            compare_model: ref('gold_avg_order_value')
+            compare_columns: ["purchase_year", "total_orders", "avg_order_value"]
+    columns:
+      - name: purchase_year
+        description: Purchase year derived from purchased_at.
+      - name: total_orders
+        description: Total number of non-returned purchases in the year.
+      - name: avg_order_value
+        description: Average product price per order for the year.

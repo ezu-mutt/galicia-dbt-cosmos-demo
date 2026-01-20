@@ -1,0 +1,24 @@
+dbt_lakehouse_trino:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: admin
+      password:
+      host: localhost
+      database: iceberg
+      schema: landing
+      port: 8082
+      threads: 8
+
+    dev_airflow:
+      type: trino
+      method: none
+      user: admin
+      password:
+      host: trino
+      database: iceberg
+      schema: landing
+      port: 8080
+      threads: 8

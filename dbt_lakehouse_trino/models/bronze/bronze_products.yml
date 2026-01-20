@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: bronze_products
+    description: Raw landing records for products, stored as ingested.
+    columns:
+      - name: id
+        description: Primary identifier from the landing record.
+        tests:
+          - not_null
+
+      - name: data
+        description: Raw JSON payload for the product as received from landing.
+
+      - name: source_file
+        description: Source file name or batch identifier for the landing load.
+
+      - name: ingested_at
+        description: Timestamp when the landing record was ingested.
+
+      - name: processed_at
+        description: Timestamp when the bronze model processed the record.
+
+      - name: created_at
+        description: Record creation timestamp provided by the source.
+
+      - name: updated_at
+        description: Record last update timestamp provided by the source.

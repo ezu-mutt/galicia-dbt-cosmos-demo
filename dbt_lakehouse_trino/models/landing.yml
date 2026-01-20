@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: landing
+    database: hive
+    schema: "{{ env_var('LANDING_SCHEMA', 'landing') }}"
+    tags: ["data"]
+    tables:
+      - name: products
+      - name: purchases
+      - name: users

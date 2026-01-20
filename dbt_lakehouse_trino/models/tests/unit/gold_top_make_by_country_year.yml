@@ -1,0 +1,39 @@
+version: 2
+
+unit_tests:
+  - name: gold_top_make_by_country_year
+    model: gold_top_make_by_country_year
+    given:
+      - input: ref('silver_products')
+        rows:
+          - id: 100
+            make: "Audi"
+          - id: 200
+            make: "BMW"
+      - input: ref('silver_purchases')
+        rows:
+          - id: 1
+            user_id: 10
+            product_id: 100
+            purchased_at: "2025-01-10 00:00:00"
+            returned_at: null
+          - id: 2
+            user_id: 10
+            product_id: 100
+            purchased_at: "2025-01-11 00:00:00"
+            returned_at: null
+          - id: 3
+            user_id: 10
+            product_id: 200
+            purchased_at: "2025-01-11 00:00:00"
+            returned_at: null
+      - input: ref('silver_users')
+        rows:
+          - id: 10
+            country_code: "AR"
+    expect:
+      rows:
+        - purchase_year: 2025
+          make: "Audi"
+          country_code: "AR"
+          total_purchases: 2
